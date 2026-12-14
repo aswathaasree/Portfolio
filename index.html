@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aswathaa Sree A — Engineering Student &amp; Aspiring Developer</title>
+  <meta name="description"
+    content="Personal portfolio of Aswathaa Sree A, a second-year B.E. Electronics and Communication Engineering student exploring programming, web development, and creative design." />
+  <meta name="author" content="Aswathaa Sree A" />
+  <meta name="theme-color" content="#FAF5E9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#201F1A" media="(prefers-color-scheme: dark)" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aswathaa Sree A — Engineering Student &amp; Aspiring Developer" />
+  <meta property="og:description"
+    content="A curious engineering student exploring technology, creativity, and the possibilities of building things through code." />
+  <meta property="og:site_name" content="Aswathaa Sree A" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Aswathaa Sree A — Engineering Student &amp; Aspiring Developer" />
+  <meta name="twitter:description"
+    content="Personal portfolio of Aswathaa Sree A, second-year ECE student exploring web development, embedded systems, and design." />
+
+  <link rel="canonical" href="/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="mask-icon" href="favicon.svg" color="#2D5520" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..500&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('portfolio-theme');
+        var theme =
+          stored === 'light' || stored === 'dark'
+            ? stored
+            : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress__bar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-mark__monogram" aria-hidden="true">AS</span>
+        <span>Aswathaa Sree A</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="nav-link is-active" data-section="home" aria-current="location">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#journey" class="nav-link" data-section="journey">Journey</a>
+        <a href="#creative-corner" class="nav-link" data-section="creative-corner">Creative Corner</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark theme"
+          title="Switch theme">
+          <svg class="theme-toggle__sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="theme-toggle__moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-nav-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation"
+    aria-hidden="true" inert>
+    <div id="mobile-drawer-backdrop" class="mobile-drawer__backdrop" aria-hidden="true"></div>
+    <div class="mobile-drawer__panel">
+      <div>
+        <div class="mobile-drawer__header">
+          <span class="brand-mark">Aswathaa Sree A</span>
+          <button type="button" id="mobile-drawer-close" class="theme-toggle" aria-label="Close navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mobile-drawer__nav" aria-label="Mobile links">
+          <a href="#home" class="mobile-drawer__link" tabindex="-1">Home</a>
+          <a href="#about" class="mobile-drawer__link" tabindex="-1">About</a>
+          <a href="#skills" class="mobile-drawer__link" tabindex="-1">Skills</a>
+          <a href="#projects" class="mobile-drawer__link" tabindex="-1">Projects</a>
+          <a href="#journey" class="mobile-drawer__link" tabindex="-1">Journey</a>
+          <a href="#creative-corner" class="mobile-drawer__link" tabindex="-1">Creative Corner</a>
+          <a href="#contact" class="mobile-drawer__link" tabindex="-1">Contact</a>
+        </nav>
+      </div>
+
+      <div class="mobile-drawer__footer">
+        <span>B.E. Electronics &amp; Communication Engineering</span>
+        <span>Alagappa Chettiar Government College of Engineering and Technology</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <!-- 1. Hero Section -->
+    <section id="home" class="hero" aria-labelledby="hero-heading">
+      <div class="container hero__grid">
+        <div class="hero__content hero-stagger">
+          <p class="hero__greeting">Hello, I'm</p>
+
+          <h1 id="hero-heading" class="hero__title">Aswathaa Sree A.</h1>
+
+          <p class="hero__lead">
+            An engineering student exploring the space between technology, creativity, and curiosity.
+          </p>
+          <p class="hero__sub">
+            Learning, experimenting, and building meaningful things — one project at a time.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--primary">
+              <span>Explore My Work</span>
+            </a>
+            <a href="#contact" class="btn btn--secondary">
+              <span>Get in Touch</span>
+            </a>
+          </div>
+
+          <dl class="hero__meta-strip">
+            <div class="hero__meta-item">
+              <dt>Degree</dt>
+              <dd>B.E. Electronics &amp; Communication</dd>
+            </div>
+            <div class="hero__meta-item">
+              <dt>Year</dt>
+              <dd>Second-year student</dd>
+            </div>
+            <div class="hero__meta-item">
+              <dt>Interests</dt>
+              <dd>Web development, writing &amp; design</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero__artwork hero-stagger--delay" aria-hidden="true">
+          <div class="atelier-plate">
+            <div class="atelier-plate__inner">
+              <span class="atelier-plate__tag">Personal Portfolio</span>
+              <svg class="atelier-plate__svg" viewBox="0 0 240 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="120" cy="136" r="82" fill="var(--bg-sage-soft)" fill-opacity="0.7" />
+                <path d="M120 246C120 198 118 148 122 52" stroke="var(--accent-text)" stroke-width="1.8"
+                  stroke-linecap="round" />
+                <path d="M120 192C96 186 76 172 68 152C88 150 108 164 120 192Z" fill="var(--sage-decorative)"
+                  fill-opacity="0.82" stroke="var(--accent-text)" stroke-width="1.4" />
+                <path d="M119 144C94 134 78 116 74 96C96 98 112 116 119 144Z" fill="var(--sage-decorative)"
+                  fill-opacity="0.65" stroke="var(--accent-text)" stroke-width="1.4" />
+                <path d="M121 98C104 88 94 74 94 58C108 62 118 76 121 98Z" fill="var(--sage-decorative)"
+                  fill-opacity="0.78" stroke="var(--accent-text)" stroke-width="1.4" />
+                <path d="M120 170C146 162 168 148 176 128C154 126 134 142 120 170Z" fill="var(--sage-decorative)"
+                  fill-opacity="0.7" stroke="var(--accent-text)" stroke-width="1.4" />
+                <path d="M121 122C146 112 162 96 166 76C146 78 130 96 121 122Z" fill="var(--sage-decorative)"
+                  fill-opacity="0.88" stroke="var(--accent-text)" stroke-width="1.4" />
+                <ellipse cx="122" cy="44" rx="7" ry="12" fill="var(--sage-decorative)" stroke="var(--accent-text)"
+                  stroke-width="1.4" />
+                <ellipse cx="120" cy="138" rx="96" ry="52" transform="rotate(-18 120 138)" stroke="var(--border-strong)"
+                  stroke-dasharray="4 5" stroke-width="1" />
+              </svg>
+              <span class="atelier-plate__caption">Curiosity, code &amp; calm craft</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span>Scroll</span>
+        <span class="scroll-indicator__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- 2. About Me Section -->
+    <section id="about" class="section section--tinted" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">About</span>
+          <h2 id="about-heading" class="section-title">A little about me.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p class="about-lead">
+              &ldquo;A curious engineering student exploring technology, creativity, and the possibilities of building
+              things through code.&rdquo;
+            </p>
+
+            <p class="about-paragraph">
+              I am pursuing my B.E. in Electronics and Communication Engineering at Alagappa Chettiar Government College
+              of Engineering and Technology. Alongside my coursework, I spend time learning programming and web
+              development through practical builds.
+            </p>
+            <p class="about-paragraph">
+              I enjoy combining structured problem-solving with creative expression &mdash; whether writing clean code,
+              arranging calm web interfaces, or gathering ideas through reading and storytelling.
+            </p>
+            <p class="about-paragraph">
+              As a second-year student actively building foundational projects, I am looking for internship
+              opportunities where I can learn from experienced teams, contribute reliably, and grow steadily.
+            </p>
+
+            <div class="about-qualities" aria-label="Personal qualities">
+              <span class="quality-pill">Curious</span>
+              <span class="quality-pill">Creative</span>
+              <span class="quality-pill">Adaptable</span>
+              <span class="quality-pill">Ambitious</span>
+            </div>
+          </div>
+
+          <aside class="about-dossier" aria-label="Profile overview">
+            <h3 class="about-dossier__heading">At a glance</h3>
+
+            <dl class="dossier-list">
+              <div class="dossier-item">
+                <dt>Education</dt>
+                <dd>B.E. Electronics and Communication Engineering, Alagappa Chettiar Government College of Engineering
+                  and Technology</dd>
+              </div>
+              <div class="dossier-item">
+                <dt>Current year</dt>
+                <dd>Second-year undergraduate student</dd>
+              </div>
+              <div class="dossier-item">
+                <dt>Main interests</dt>
+                <dd>Programming, writing and storytelling, reading, design and creativity</dd>
+              </div>
+              <div class="dossier-item">
+                <dt>Current focus</dt>
+                <dd>Practicing foundational web and engineering projects while seeking internship opportunities</dd>
+              </div>
+            </dl>
+
+            <div id="resume-action-container" class="about-resume-row">
+              <button type="button" class="btn btn--secondary" disabled aria-disabled="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12M7 10l5 5 5-5M5 20h14" />
+                </svg>
+                <span>Download Resume (Coming Soon)</span>
+              </button>
+              <p class="resume-note">Resume PDF will be available for download once uploaded.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Skills & Tools Section (Editorial Index Rows) -->
+    <section id="skills" class="section" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Toolkit</span>
+          <h2 id="skills-heading" class="section-title">Things I'm learning &amp; building with.</h2>
+          <p class="section-subtitle">
+            An evolving set of languages, web technologies, engineering software, and workflow tools I practice with.
+          </p>
+        </div>
+
+        <div class="skills-index">
+          <div class="skill-row">
+            <div class="skill-row__heading">
+              <span class="skill-row__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+                </svg>
+              </span>
+              <h3 class="skill-row__title">Programming languages</h3>
+            </div>
+            <p class="skill-row__desc">Building logic and programming fundamentals.</p>
+            <ul class="skill-chips" aria-label="Programming languages">
+              <li class="skill-chip">C</li>
+              <li class="skill-chip">Python</li>
+              <li class="skill-chip">JavaScript</li>
+            </ul>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-row__heading">
+              <span class="skill-row__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M3 10h18M9 20V10" />
+                </svg>
+              </span>
+              <h3 class="skill-row__title">Web development</h3>
+            </div>
+            <p class="skill-row__desc">Structuring semantic pages and responsive layouts.</p>
+            <ul class="skill-chips" aria-label="Web development">
+              <li class="skill-chip">HTML</li>
+              <li class="skill-chip">CSS</li>
+              <li class="skill-chip">React</li>
+            </ul>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-row__heading">
+              <span class="skill-row__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="6" width="12" height="12" rx="2" />
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+                </svg>
+              </span>
+              <h3 class="skill-row__title">Engineering &amp; computing</h3>
+            </div>
+            <p class="skill-row__desc">Numerical analysis for academic engineering tasks.</p>
+            <ul class="skill-chips" aria-label="Engineering and computing">
+              <li class="skill-chip">MATLAB</li>
+            </ul>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-row__heading">
+              <span class="skill-row__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="6" cy="6" r="3" />
+                  <circle cx="18" cy="9" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <path d="M6 9v6M18 12a9 9 0 0 1-9 6" />
+                </svg>
+              </span>
+              <h3 class="skill-row__title">Development tools</h3>
+            </div>
+            <p class="skill-row__desc">Version tracking and code collaboration.</p>
+            <ul class="skill-chips" aria-label="Development tools">
+              <li class="skill-chip">Git</li>
+              <li class="skill-chip">GitHub</li>
+            </ul>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-row__heading">
+              <span class="skill-row__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" />
+                  <path d="M19 17v4M21 19h-4" />
+                </svg>
+              </span>
+              <h3 class="skill-row__title">AI-assisted tools</h3>
+            </div>
+            <p class="skill-row__desc">Exploring guided prototyping and coding workflows.</p>
+            <ul class="skill-chips" aria-label="AI-assisted development tools">
+              <li class="skill-chip">OpenCode.ai</li>
+              <li class="skill-chip">Google Antigravity</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Featured Projects Section -->
+    <section id="projects" class="section section--tinted" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="section-kicker">Featured projects</span>
+            <h2 id="projects-heading" class="section-title">Selected Work.</h2>
+            <p class="section-subtitle">
+              A collection of things I've explored, experimented with, and built.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="All" aria-pressed="true">
+              All
+            </button>
+            <button type="button" class="filter-btn" data-filter="Web Development" aria-pressed="false">
+              Web Development
+            </button>
+            <button type="button" class="filter-btn" data-filter="Electronics / Embedded Systems" aria-pressed="false">
+              Electronics / Embedded Systems
+            </button>
+          </div>
+        </div>
+
+        <p id="projects-filter-status" class="sr-only" aria-live="polite">
+          Showing 3 projects in All.
+        </p>
+
+        <div class="projects-masonry">
+          <article class="project-card project-card--featured" data-category="Web Development">
+            <div class="project-card__media">
+              <svg class="project-card__artwork" viewBox="0 0 600 420" fill="none" xmlns="http://www.w3.org/2000/svg"
+                role="img" aria-label="Editorial floral illustration preview for Bloom and Blossom">
+                <rect width="600" height="420" fill="var(--bg-sage-tint)" />
+                <rect x="44" y="34" width="512" height="352" rx="18" fill="var(--bg-surface)"
+                  stroke="var(--border-subtle)" />
+                <path d="M190 340V190C190 129.249 239.249 80 300 80C360.751 80 410 129.249 410 190V340H190Z"
+                  fill="var(--bg-sage-soft)" fill-opacity="0.7" stroke="var(--border-strong)" />
+                <path d="M300 326C300 264 300 212 300 156" stroke="var(--accent-text)" stroke-width="2"
+                  stroke-linecap="round" />
+                <path d="M300 278C276 248 260 226 248 188" stroke="var(--accent-text)" stroke-width="1.7"
+                  stroke-linecap="round" />
+                <path d="M300 268C324 240 342 214 352 184" stroke="var(--accent-text)" stroke-width="1.7"
+                  stroke-linecap="round" />
+                <circle cx="300" cy="148" r="24" fill="var(--bg-surface)" stroke="var(--accent-text)"
+                  stroke-width="1.8" />
+                <circle cx="300" cy="148" r="8" fill="var(--sage-decorative)" />
+                <circle cx="244" cy="182" r="18" fill="var(--bg-surface)" stroke="var(--accent-text)"
+                  stroke-width="1.6" />
+                <circle cx="244" cy="182" r="6" fill="var(--sage-decorative)" />
+                <circle cx="354" cy="178" r="16" fill="var(--bg-surface)" stroke="var(--accent-text)"
+                  stroke-width="1.6" />
+                <circle cx="354" cy="178" r="5" fill="var(--sage-decorative)" />
+                <path d="M300 245C275 240 262 225 258 210C276 212 292 225 300 245Z" fill="var(--sage-decorative)"
+                  fill-opacity="0.85" />
+                <path d="M300 232C326 226 338 212 342 198C324 200 308 212 300 232Z" fill="var(--sage-decorative)"
+                  fill-opacity="0.85" />
+                <line x1="230" y1="326" x2="370" y2="326" stroke="var(--border-strong)" stroke-width="1.5" />
+              </svg>
+              <span class="project-card__badge">Web Development</span>
+              <span class="project-card__placeholder-tag">Concept preview</span>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__type">Flower Shop Website</span>
+              <h3 class="project-card__title">Bloom &amp; Blossom</h3>
+              <p class="project-card__desc">
+                A flower shop website exploring warm visual presentation, clear layout balance, and inviting storefront
+                browsing.
+              </p>
+              <div class="project-card__footer">
+                <a href="projects/bloom-and-blossom/index.html" class="text-link">
+                  <span>View project</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--tall" data-category="Web Development">
+            <div class="project-card__media">
+              <svg class="project-card__artwork" viewBox="0 0 600 420" fill="none" xmlns="http://www.w3.org/2000/svg"
+                role="img" aria-label="Editorial gallery frame illustration preview for Framewell">
+                <rect width="600" height="420" fill="var(--bg-sage-tint)" />
+                <rect x="74" y="64" width="150" height="210" rx="8" fill="var(--bg-surface)"
+                  stroke="var(--border-strong)" stroke-width="1.5" />
+                <rect x="94" y="84" width="110" height="170" rx="3" fill="var(--bg-sage-soft)" fill-opacity="0.65" />
+                <circle cx="149" cy="152" r="28" fill="var(--sage-decorative)" fill-opacity="0.8" />
+                <path d="M108 232L142 184L172 218L192 198L204 232H108Z" fill="var(--accent-text)" fill-opacity="0.35" />
+                <rect x="248" y="46" width="190" height="256" rx="10" fill="var(--bg-surface)"
+                  stroke="var(--accent-text)" stroke-width="1.8" />
+                <rect x="272" y="70" width="142" height="208" rx="4" fill="var(--bg-primary)"
+                  stroke="var(--border-subtle)" />
+                <path d="M343 238C343 190 343 142 343 110" stroke="var(--accent-text)" stroke-width="1.6"
+                  stroke-linecap="round" />
+                <path d="M343 184C320 176 306 160 304 142C322 144 336 160 343 184Z" fill="var(--sage-decorative)"
+                  fill-opacity="0.85" />
+                <path d="M343 160C366 152 380 138 382 122C364 124 350 138 343 160Z" fill="var(--sage-decorative)"
+                  fill-opacity="0.7" />
+                <rect x="462" y="114" width="104" height="128" rx="8" fill="var(--bg-surface)"
+                  stroke="var(--border-strong)" stroke-width="1.5" />
+                <rect x="478" y="130" width="72" height="96" rx="3" fill="var(--bg-sage-soft)" fill-opacity="0.75" />
+                <circle cx="514" cy="178" r="18" stroke="var(--accent-text)" stroke-width="1.5" />
+                <line x1="64" y1="336" x2="536" y2="336" stroke="var(--border-strong)" stroke-width="1.5"
+                  stroke-dasharray="6 6" />
+              </svg>
+              <span class="project-card__badge">Web Development</span>
+              <span class="project-card__placeholder-tag">Concept preview</span>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__type">Photo Prints Website</span>
+              <h3 class="project-card__title">Framewell</h3>
+              <p class="project-card__desc">
+                A photo prints website focused on editorial framing, clean gallery presentation, and calm visual rhythm.
+              </p>
+              <div class="project-card__footer">
+                <a href="projects/framewell/index.html" class="text-link">
+                  <span>View project</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--wide" data-category="Electronics / Embedded Systems">
+            <div class="project-card__media">
+              <svg class="project-card__artwork" viewBox="0 0 600 420" fill="none" xmlns="http://www.w3.org/2000/svg"
+                role="img" aria-label="Conceptual embedded schematic illustration for Arduino Fall Alert System">
+                <rect width="600" height="420" fill="var(--bg-sage-tint)" />
+                <path d="M0 105H600M0 210H600M0 315H600M150 0V420M300 0V420M450 0V420" stroke="var(--border-subtle)"
+                  stroke-width="1" />
+                <circle cx="300" cy="210" r="142" stroke="var(--border-strong)" stroke-dasharray="5 6" />
+                <circle cx="300" cy="210" r="104" stroke="var(--sage-decorative)" stroke-width="2" />
+                <rect x="210" y="142" width="180" height="136" rx="14" fill="var(--bg-surface)"
+                  stroke="var(--accent-text)" stroke-width="2" />
+                <rect x="266" y="182" width="68" height="56" rx="6" fill="var(--bg-sage-soft)"
+                  stroke="var(--accent-text)" stroke-width="1.5" />
+                <path d="M236 142V122M268 142V122M300 142V122M332 142V122M364 142V122" stroke="var(--accent-text)"
+                  stroke-width="2" stroke-linecap="round" />
+                <path d="M236 298V278M268 298V278M300 298V278M332 298V278M364 298V278" stroke="var(--accent-text)"
+                  stroke-width="2" stroke-linecap="round" />
+                <path d="M276 212H288L295 196L304 226L312 206L318 212H326" stroke="var(--accent-text)" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="132" cy="142" r="8" fill="var(--bg-surface)" stroke="var(--accent-text)"
+                  stroke-width="1.6" />
+                <circle cx="468" cy="278" r="8" fill="var(--bg-surface)" stroke="var(--accent-text)"
+                  stroke-width="1.6" />
+                <path d="M140 142H186L210 166" stroke="var(--border-strong)" stroke-width="1.4" />
+                <path d="M460 278H414L390 254" stroke="var(--border-strong)" stroke-width="1.4" />
+              </svg>
+              <span class="project-card__badge">Electronics / Embedded Systems</span>
+              <span class="project-card__placeholder-tag">Concept preview</span>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__type">Electronics / Embedded Systems Project</span>
+              <h3 class="project-card__title">Arduino Fall Alert System for Senior Citizens</h3>
+              <p class="project-card__desc">
+                An engineering-focused project exploring fall-alert technology using Arduino to support timely awareness
+                and care for older adults.
+              </p>
+              <div class="project-card__footer">
+                <a href="projects/arduino-fall-alert/index.html" class="text-link">
+                  <span>View project</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Education & Journey Section -->
+    <section id="journey" class="section" aria-labelledby="journey-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Education</span>
+          <h2 id="journey-heading" class="section-title">My journey so far.</h2>
+          <p class="section-subtitle">
+            Growing step by step through undergraduate engineering coursework, independent coding practice, and creative
+            exploration.
+          </p>
+        </div>
+
+        <div class="journey-layout">
+          <article class="education-card" aria-label="Academic degree details">
+            <span class="education-card__status">Second-year undergraduate</span>
+            <h3 class="education-card__degree">B.E. Electronics and Communication Engineering</h3>
+            <p class="education-card__college">
+              Alagappa Chettiar Government College of Engineering and Technology
+            </p>
+            <p class="education-card__summary">
+              Combining foundational electronics and communication concepts with self-driven exploration in software,
+              web interfaces, and hands-on prototyping.
+            </p>
+          </article>
+
+          <ol class="timeline" aria-label="Learning progression">
+            <li class="timeline-item">
+              <span class="timeline-item__dot" aria-hidden="true"></span>
+              <p class="timeline-item__phase">Academic foundation</p>
+              <h3 class="timeline-item__title">Studying Electronics &amp; Communication Engineering</h3>
+              <p class="timeline-item__desc">
+                Developing analytical thinking through core engineering subjects, circuits, computing fundamentals, and
+                lab-based inquiry.
+              </p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-item__dot" aria-hidden="true"></span>
+              <p class="timeline-item__phase">Software exploration</p>
+              <h3 class="timeline-item__title">Learning programming &amp; web interfaces</h3>
+              <p class="timeline-item__desc">
+                Practicing C, Python, JavaScript, HTML, CSS, and React by turning ideas into small, functional web
+                projects.
+              </p>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-item__dot" aria-hidden="true"></span>
+              <p class="timeline-item__phase">Creative integration</p>
+              <h3 class="timeline-item__title">Blending engineering with design &amp; writing</h3>
+              <p class="timeline-item__desc">
+                Bringing visual composition, clarity, and storytelling habits into technical builds &mdash; looking
+                ahead toward internship experiences.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Experience & Activities Section (Editorial Ruled Ledger) -->
+    <section id="experience" class="section section--tinted" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Experience &amp; activities</span>
+          <h2 id="experience-heading" class="section-title">Beyond the classroom.</h2>
+          <p class="section-subtitle">
+            Campus participation, collaborative clubs, and hands-on learning spaces shaping how I communicate, create,
+            and work with others.
+          </p>
+        </div>
+
+        <div class="experience-ledger">
+          <article class="experience-row">
+            <h3 class="experience-row__title">Incubation Forum Internship</h3>
+            <p class="experience-row__desc">
+              Participating in an incubation forum internship environment to observe and learn how ideas move toward
+              practical execution.
+            </p>
+            <div class="experience-row__meta">
+              <span class="experience-card__focus">Initiative &amp; learning</span>
+              <span class="experience-card__placeholder">Role details &amp; timeline coming soon</span>
+            </div>
+          </article>
+
+          <article class="experience-row">
+            <h3 class="experience-row__title">Media Club</h3>
+            <p class="experience-row__desc">
+              Engaging with campus media activities that support visual communication, storytelling, and creative
+              collaboration.
+            </p>
+            <div class="experience-row__meta">
+              <span class="experience-card__focus">Creativity &amp; communication</span>
+              <span class="experience-card__placeholder">Activity details coming soon</span>
+            </div>
+          </article>
+
+          <article class="experience-row">
+            <h3 class="experience-row__title">Symposium / Paper Presentation</h3>
+            <p class="experience-row__desc">
+              Taking part in symposium and paper presentation settings to practice structuring technical ideas and
+              speaking clearly.
+            </p>
+            <div class="experience-row__meta">
+              <span class="experience-card__focus">Technical communication</span>
+              <span class="experience-card__placeholder">Topic &amp; venue details coming soon</span>
+            </div>
+          </article>
+
+          <article class="experience-row">
+            <h3 class="experience-row__title">Workshops</h3>
+            <p class="experience-row__desc">
+              Attending practical workshops across programming, hardware, and design tools to broaden technical
+              exposure.
+            </p>
+            <div class="experience-row__meta">
+              <span class="experience-card__focus">Hands-on exploration</span>
+              <span class="experience-card__placeholder">Session highlights coming soon</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Certificates & Learning Section -->
+    <section id="certificates" class="section" aria-labelledby="certificates-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Continuous learning</span>
+          <h2 id="certificates-heading" class="section-title">Always learning.</h2>
+          <p class="section-subtitle">
+            Workshops and courses completed along the way. Supporting details and certificate copies will be attached
+            here soon.
+          </p>
+        </div>
+
+        <div class="certificates-grid">
+          <article class="certificate-card">
+            <div class="certificate-card__top">
+              <span class="certificate-card__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="9" r="6" />
+                  <path d="m8.2 13.9-1.2 7.1 5-2.8 5 2.8-1.2-7.1" />
+                </svg>
+              </span>
+              <span class="certificate-card__tag">Programming</span>
+            </div>
+            <h3 class="certificate-card__title">Python Workshop</h3>
+            <p class="certificate-card__desc">Practical introductory workshop focused on Python programming
+              fundamentals.</p>
+            <div class="certificate-card__meta">Certificate details &amp; copy to be attached</div>
+          </article>
+
+          <article class="certificate-card">
+            <div class="certificate-card__top">
+              <span class="certificate-card__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="9" r="6" />
+                  <path d="m8.2 13.9-1.2 7.1 5-2.8 5 2.8-1.2-7.1" />
+                </svg>
+              </span>
+              <span class="certificate-card__tag">Embedded systems</span>
+            </div>
+            <h3 class="certificate-card__title">Arduino Workshop</h3>
+            <p class="certificate-card__desc">Hands-on workshop introducing microcontroller concepts with Arduino.</p>
+            <div class="certificate-card__meta">Certificate details &amp; copy to be attached</div>
+          </article>
+
+          <article class="certificate-card">
+            <div class="certificate-card__top">
+              <span class="certificate-card__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="9" r="6" />
+                  <path d="m8.2 13.9-1.2 7.1 5-2.8 5 2.8-1.2-7.1" />
+                </svg>
+              </span>
+              <span class="certificate-card__tag">Visual design</span>
+            </div>
+            <h3 class="certificate-card__title">Canva Certificate Course</h3>
+            <p class="certificate-card__desc">Certificate course covering layout basics and visual design principles in
+              Canva.</p>
+            <div class="certificate-card__meta">Certificate details &amp; copy to be attached</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Creative Corner Section -->
+    <section id="creative-corner" class="section section--tinted" aria-labelledby="creative-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Creative corner</span>
+          <h2 id="creative-heading" class="section-title">Notes from a curious mind.</h2>
+          <p class="section-subtitle">
+            A little space for ideas, words, and everything in between.
+          </p>
+        </div>
+
+        <div class="creative-board">
+          <aside class="creative-manifesto">
+            <div>
+              <span class="skill-row__icon" style="margin-bottom: 1rem">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z" />
+                </svg>
+              </span>
+              <blockquote class="creative-quote">
+                &ldquo;Engineering teaches how systems hold together; writing and design remind me why they matter to
+                people.&rdquo;
+              </blockquote>
+            </div>
+
+            <div>
+              <p class="creative-manifesto__eyebrow">Topics in this notebook</p>
+              <div class="creative-themes">
+                <span class="creative-theme-tag">Personal reflections</span>
+                <span class="creative-theme-tag">Writing &amp; storytelling</span>
+                <span class="creative-theme-tag">Thoughts on creativity</span>
+                <span class="creative-theme-tag">Reading-inspired notes</span>
+                <span class="creative-theme-tag">Learning experiences</span>
+              </div>
+            </div>
+          </aside>
+
+          <div class="writing-slots">
+            <article class="writing-card">
+              <span class="writing-card__label">Open pages</span>
+              <h3 class="writing-card__title">First reflections are on the way.</h3>
+              <p class="writing-card__excerpt">
+                This quiet shelf is set aside for short personal essays, reading notes, and reflections from learning
+                engineering and creative craft. Check back soon as the first pieces are published.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Contact Section -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <div class="section-header" style="margin-bottom: 1.5rem">
+              <span class="section-kicker">Contact</span>
+              <h2 id="contact-heading" class="section-title">Let's connect.</h2>
+              <p class="section-subtitle">
+                I'm always open to learning opportunities, interesting conversations, and meaningful collaborations.
+              </p>
+            </div>
+
+            <div class="contact-channels" aria-label="Direct contact channels">
+              <div class="channel-row">
+                <div class="channel-row__left">
+                  <span class="channel-row__icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="m3 7 9 6 9-6" />
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="channel-row__label">Email</span>
+                    <span id="contact-channel-email" class="channel-row__value channel-row__value--muted">
+                      aswathaasree@gmail.com
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="channel-row">
+                <div class="channel-row__left">
+                  <span class="channel-row__icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="3" />
+                      <path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3" />
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="channel-row__label">LinkedIn</span>
+                    <span id="contact-channel-linkedin" class="channel-row__value channel-row__value--muted">
+                      https://www.linkedin.com/in/aswathaa-sree-a-9bb031363/
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="channel-row">
+                <div class="channel-row__left">
+                  <span class="channel-row__icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path
+                        d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="channel-row__label">GitHub</span>
+                    <span id="contact-channel-github" class="channel-row__value channel-row__value--muted">
+                      github.com/aswathaasree
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <form id="contact-form" class="contact-form" novalidate>
+              <div id="contact-setup-notice" class="form-notice" role="note">
+                <strong>Delivery status:</strong> Online message delivery is not connected yet. Direct contact details
+                will be added beside this form soon.
+              </div>
+
+              <div class="form-honeypot" aria-hidden="true">
+                <label for="contact-website">Leave this field empty</label>
+                <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="form-field">
+                <label for="contact-name" class="form-label">Name <span aria-hidden="true">*</span></label>
+                <input id="contact-name" name="name" type="text" class="form-input" autocomplete="name" required
+                  aria-invalid="false" placeholder="Your name" />
+                <span id="contact-name-error" class="form-error" role="alert" hidden></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email" class="form-label">Email <span aria-hidden="true">*</span></label>
+                <input id="contact-email" name="email" type="email" class="form-input" autocomplete="email" required
+                  aria-invalid="false" placeholder="you@example.com" />
+                <span id="contact-email-error" class="form-error" role="alert" hidden></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-message" class="form-label">Message <span aria-hidden="true">*</span></label>
+                <textarea id="contact-message" name="message" class="form-textarea" required aria-invalid="false"
+                  placeholder="Share a note about an internship opportunity, project, or conversation..."></textarea>
+                <span id="contact-message-error" class="form-error" role="alert" hidden></span>
+              </div>
+
+              <div id="contact-form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+
+              <div>
+                <button id="contact-submit" type="submit" class="btn btn--primary">Send message</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-brand__name">Aswathaa Sree A</a>
+        <p class="footer-brand__note">A calm digital space for engineering, creativity, and steady learning.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Journey</a>
+        <a href="#creative-corner">Creative Corner</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top" tabindex="-1">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+
+</html>
