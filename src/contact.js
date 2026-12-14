@@ -1,9 +1,11 @@
 /**
- * Cloudflare Pages Function for POST /api/contact
+ * Contact handler for POST /api/contact
  *
- * Keeps secrets server-side using Cloudflare Pages environment variables:
+ * Keeps secrets server-side using Worker environment variables:
  * - Option A (Resend): set RESEND_API_KEY, CONTACT_TO_EMAIL, and optional CONTACT_FROM_EMAIL
  * - Option B (Webhook / Form service): set CONTACT_WEBHOOK_URL
+ *
+ * This is exported as a plain handler so src/index.js can route POST /api/contact to it.
  *
  * If neither is configured, returns HTTP 503 so the frontend never shows a false success state.
  */
@@ -17,8 +19,7 @@ function jsonResponse(payload, status = 200) {
   });
 }
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
+export async function handleContact(request, env) {
 
   let body;
   try {
@@ -90,7 +91,7 @@ export async function onRequestPost(context) {
       ok: false,
       configured: false,
       message:
-        'Contact delivery is not configured yet. Please add RESEND_API_KEY and CONTACT_TO_EMAIL (or CONTACT_WEBHOOK_URL) in Cloudflare Pages.',
+        'Contact delivery is not configured yet. Please add RESEND_API_KEY and CONTACT_TO_EMAIL (or CONTACT_WEBHOOK_URL) to your Cloudflare Worker.',
     },
     503
   );

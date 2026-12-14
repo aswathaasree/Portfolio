@@ -19,7 +19,7 @@ window.PORTFOLIO_CONFIG = {
     linkedinUrl: null,
     githubUrl: null,
 
-    // Set formConfigured: true once /api/contact (Cloudflare Pages Function) or a Formspree URL is ready
+    // Set formConfigured: true once /api/contact (Cloudflare Worker) or a Formspree URL is ready
     formConfigured: false,
     endpoint: '/api/contact',
   },

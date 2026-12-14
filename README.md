@@ -1,6 +1,6 @@
 # Aswathaa Sree A — Personal Portfolio
 
-A minimalist, editorial, sage-and-cream personal portfolio built with **plain HTML, CSS, and JavaScript** — zero frameworks, zero build step, and ready for static hosting or Cloudflare Pages.
+A minimalist, editorial, sage-and-cream personal portfolio built with **plain HTML, CSS, and JavaScript** — zero frameworks, zero build step, and ready for static hosting or Cloudflare Workers with static assets.
 
 ## Project Structure
 
@@ -11,7 +11,12 @@ aswathaa-portfolio/
 ├── favicon.svg                         # Custom ASA monogram SVG favicon
 ├── robots.txt                          # Search engine directives
 ├── sitemap.xml                         # Sitemap for homepage & project pages
-├── _headers                            # Cloudflare Pages security & cache headers
+├── _headers                            # Cloudflare static asset security & cache headers
+├── wrangler.jsonc                      # Workers static-asset configuration
+├── .assetsignore                       # Files excluded from the static asset upload
+├── src/
+│   ├── index.js                        # Worker entry: /api/contact + static assets
+│   └── contact.js                      # Contact delivery (Resend or webhook)
 ├── css/
 │   ├── variables.css                   # Light & dark sage/cream theme tokens
 │   ├── global.css                      # Reset, typography, containers, scroll-reveal
@@ -25,10 +30,7 @@ aswathaa-portfolio/
 │   ├── framewell/index.html            # Framewell project detail page
 │   └── arduino-fall-alert/index.html   # Arduino Fall Alert project detail page
 ├── images/                             # Place project screenshots & certificate images here
-├── resume/                             # Place your resume PDF here
-└── functions/
-    └── api/
-        └── contact.js                  # Optional Cloudflare Pages Function for contact delivery
+└── resume/                             # Place your resume PDF here
 ```
 
 ## How to Run Locally
@@ -38,9 +40,9 @@ Because this is pure HTML, CSS, and JavaScript, no build step or `npm install` i
 1. **Quickest preview:** Open `index.html` directly in your browser, or use the **Live Server** extension in VS Code.
 2. **Local HTTP server (recommended for testing root-relative paths like `/404.html`):**
    ```bash
-   python -m http.server 8080
+   npx --yes serve .
    ```
-   Then open `http://localhost:8080/`.
+   Then open the URL printed in the terminal.
 
 ## How to Update Content
 
@@ -50,22 +52,24 @@ Because this is pure HTML, CSS, and JavaScript, no build step or `npm install` i
 2. **Homepage copy, skills, activities, certificates, and Creative Corner notes:** Edit the semantic sections directly inside `index.html`.
 3. **Project details and screenshots:** Edit `projects/bloom-and-blossom/index.html`, `projects/framewell/index.html`, or `projects/arduino-fall-alert/index.html`, and save screenshots in `images/`.
 
-## Contact Form Setup (Cloudflare Pages)
+## Contact Form Setup (Cloudflare Workers)
 
 The contact form validates inputs on the client and never shows a false success message when delivery is not configured.
 
-1. Deploy the folder to Cloudflare Pages (which automatically serves `functions/api/contact.js` at `/api/contact`).
-2. In Cloudflare Pages **Settings -> Environment variables**, add:
+1. Deploy the project as a Worker (the `src/index.js` entry serves `/api/contact`).
+2. In the Cloudflare dashboard, open **Workers & Pages -> your Worker -> Settings -> Variables and Secrets** and add:
    - `RESEND_API_KEY` + `CONTACT_TO_EMAIL` (and optional `CONTACT_FROM_EMAIL`), **or**
    - `CONTACT_WEBHOOK_URL`
 3. In `js/config.js`, set `contact.formConfigured: true`.
 
 *(Alternatively, set `contact.endpoint` to a Formspree URL and `contact.formConfigured: true`.)*
 
-## Deploying to Cloudflare Pages
+## Deploying to Cloudflare Workers
 
-- **Framework preset:** None
 - **Build command:** *(leave empty)*
-- **Build output directory:** `.` (root)
+- **Deploy command:** `npx wrangler deploy`
+- **Wrangler config:** `wrangler.jsonc`
 
-Cloudflare Pages serves `index.html`, `projects/*/index.html`, and automatically serves `404.html` for unknown URLs.
+`wrangler.jsonc` deploys the repository root as static assets with `src/index.js` as the Worker entry. Only `/api/*` runs the Worker; every other request is served from the static assets. `index.html`, `projects/*/index.html`, and the custom `404.html` are served automatically.
+
+If you prefer Cloudflare Pages instead, use a Pages project (not a Worker) with an empty build command and `.` as the output directory, then move `src/contact.js` back to `functions/api/contact.js`.
